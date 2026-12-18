@@ -5,6 +5,7 @@ import joblib
 import plotly.express as px
 import plotly.graph_objects as go
 from pathlib import Path
+import urllib.request
 
 
 # --------------------------------------------------
@@ -215,6 +216,18 @@ HISTORY_PATH = BASE_DIR / "models" / "energy_demand_history.csv"
 # --------------------------------------------------
 @st.cache_resource
 def load_model():
+    if not MODEL_PATH.exists():
+        st.info("Downloading trained model...")
+        MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
+
+        model_url = (
+            "https://huggingface.co/AswathydinNair/"
+            "energy-demand-forecasting-model/resolve/main/"
+            "energy_demand_model_small.pkl"
+        )
+
+        urllib.request.urlretrieve(model_url, MODEL_PATH)
+
     return joblib.load(MODEL_PATH)
 
 
